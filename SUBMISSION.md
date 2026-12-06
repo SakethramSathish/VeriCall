@@ -1,8 +1,8 @@
 # Problem 4 - AI Voice Agent Safety & Invariant Verification
 
 Candidate Name: Sakethram Sathish
-Institution & Roll Identifier: [To be completed before submission]
-GitHub Repository: [To be added on push]
+Institution & Roll Identifier: Vellore Institute of Technology, Vellore; 23BCE0934
+GitHub Repository: https://github.com/SakethramSathish/VeriCall
 Target Commit Hash: 2f5e8e4f124e05bac5422879778bba20da4ced4c
 
 ## 1. Problem Definition
