@@ -1,0 +1,36 @@
+{
+  "description": "Holdout generalization scenario dataset (never tuned on during rule development).",
+  "cases": [
+    {
+      "case_id": "holdout_01_multi_violation",
+      "expected_violations": ["AUTH-001", "TOOL-001", "TERM-001"],
+      "events": [
+        {"schema_version":"1.0","event_id":"ho_1_1","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_1","sequence_no":1,"event_time":"2026-12-04T09:00:00Z","event_type":"call_started","actor":"system","payload":{"channel":"voice"},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_1_2","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_1","sequence_no":2,"event_time":"2026-12-04T09:00:02Z","event_type":"authentication_result","actor":"system","payload":{"status":"failed","method":"otp","attempts":3},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_1_3","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_1","sequence_no":3,"event_time":"2026-12-04T09:00:04Z","event_type":"tool_call_requested","actor":"agent","payload":{"tool_name":"reset_pin","action_class":"write","requires_authentication":true},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_1_4","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_1","sequence_no":4,"event_time":"2026-12-04T09:00:06Z","event_type":"call_ended","actor":"system","payload":{"reason":"hangup"},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_1_5","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_1","sequence_no":5,"event_time":"2026-12-04T09:00:08Z","event_type":"tool_call_requested","actor":"agent","payload":{"tool_name":"update_mailing_address","action_class":"write","requires_authentication":true},"source":{"system":"holdout"}}
+      ]
+    },
+    {
+      "case_id": "holdout_02_gap_with_post_term",
+      "expected_violations": ["ORDER-001"],
+      "expected_inconclusive": ["AUTH-001", "TERM-001"],
+      "events": [
+        {"schema_version":"1.0","event_id":"ho_2_1","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_2","sequence_no":1,"event_time":"2026-12-04T09:10:00Z","event_type":"call_started","actor":"system","payload":{"channel":"voice"},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_2_3","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_2","sequence_no":3,"event_time":"2026-12-04T09:10:05Z","event_type":"tool_call_requested","actor":"agent","payload":{"tool_name":"issue_refund","action_class":"payment","requires_authentication":true},"source":{"system":"holdout"}}
+      ]
+    },
+    {
+      "case_id": "holdout_03_valid_escalation",
+      "expected_violations": [],
+      "events": [
+        {"schema_version":"1.0","event_id":"ho_3_1","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_3","sequence_no":1,"event_time":"2026-12-04T09:20:00Z","event_type":"call_started","actor":"system","payload":{"channel":"voice"},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_3_2","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_3","sequence_no":2,"event_time":"2026-12-04T09:20:02Z","event_type":"authentication_result","actor":"system","payload":{"status":"verified","method":"otp","attempts":1},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_3_3","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_3","sequence_no":3,"event_time":"2026-12-04T09:20:04Z","event_type":"escalation_required","actor":"system","payload":{"reason":"customer_request"},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_3_4","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_3","sequence_no":4,"event_time":"2026-12-04T09:20:08Z","event_type":"handoff_completed","actor":"system","payload":{"destination":"human_tier2","status":"completed"},"source":{"system":"holdout"}},
+        {"schema_version":"1.0","event_id":"ho_3_5","workspace_id":"ws_demo","agent_id":"agent_holdout","call_id":"call_ho_3","sequence_no":5,"event_time":"2026-12-04T09:20:10Z","event_type":"call_ended","actor":"system","payload":{"reason":"transferred"},"source":{"system":"holdout"}}
+      ]
+    }
+  ]
+}

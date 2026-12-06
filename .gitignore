@@ -1,0 +1,39 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & local secrets
+.env
+.env.local
+*.local.json
+
+# Local PostgreSQL / runtime scratch data
+.local_pgdata/
+.local_runtime/
+logs/
+*.log
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Benchmark / temporary artifacts (keep committed sample reports in docs/ or datasets/ if desired)
+artifacts/
+coverage.xml
+.coverage
+htmlcov/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

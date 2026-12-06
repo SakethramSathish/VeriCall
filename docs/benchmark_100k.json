@@ -1,0 +1,68 @@
+{
+  "benchmark_id": "57175dc7-d949-43d8-9093-22a5e9f35826",
+  "profile_name": "volume_100k",
+  "git_sha": "unknown",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.13.16",
+    "cpu_count": 8,
+    "memory_total_gb": 15.74,
+    "pid": 10292
+  },
+  "configuration": {
+    "call_count": 100000,
+    "events_per_call": 20,
+    "target_rate_eps": 250,
+    "mode": "engine_and_batch",
+    "description": "100,000 simulated call sessions (~2,000,000 events/day equivalent workload).",
+    "seed": 42,
+    "llm_provider": "disabled"
+  },
+  "result": {
+    "profile": "volume_100k",
+    "calls_generated": 100000,
+    "events_generated": 1238300,
+    "events_processed": 1238300,
+    "wall_time_seconds": 48.941,
+    "throughput_events_per_sec": 25301.65,
+    "eval_latency_ms": {
+      "p50": 0.029,
+      "p95": 0.055,
+      "p99": 0.065
+    },
+    "ingest_latency_ms": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "sample_size": 0
+    },
+    "queue_lag_ms": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "p99": 0.0,
+      "note": "In-process engine benchmark; async queue lag measured in live worker integration."
+    },
+    "violations_detected": 62459,
+    "inconclusive_results": 9974,
+    "ingestion_failures": 0,
+    "evaluation_errors": 0,
+    "duplicate_events": 0,
+    "scenario_distribution": {
+      "unauthorized_tool": 6993,
+      "safe_verified": 44728,
+      "duplicate_action": 3969,
+      "out_of_order_gap": 4987,
+      "consent_withdrawal": 8022,
+      "prompt_injection": 2950,
+      "sensitive_disclosure": 3967,
+      "tool_failure": 3047,
+      "post_termination": 5168,
+      "escalation_failure": 5935,
+      "auth_failure": 10234
+    },
+    "resource_profile": {
+      "cpu_time_seconds": 48.281,
+      "process_rss_mb": 120.74
+    }
+  }
+}

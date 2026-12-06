@@ -1,0 +1,125 @@
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    container_name: vericall-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vericall}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vericall_dev_pw}
+      POSTGRES_DB: ${POSTGRES_DB:-vericall}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vericall} -d ${POSTGRES_DB:-vericall}"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:7.4.1-alpine
+    container_name: vericall-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vericall-migrate
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-vericall}:${POSTGRES_PASSWORD:-vericall_dev_pw}@postgres:5432/${POSTGRES_DB:-vericall}
+    command: ["alembic", "-c", "backend/alembic.ini", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vericall-api
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-vericall}:${POSTGRES_PASSWORD:-vericall_dev_pw}@postgres:5432/${POSTGRES_DB:-vericall}
+      REDIS_URL: redis://redis:6379/0
+      VERICALL_USE_FAKEREDIS: "false"
+      VERICALL_ALLOW_UNAUTHENTICATED_DEMO: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  dispatcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vericall-dispatcher
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-vericall}:${POSTGRES_PASSWORD:-vericall_dev_pw}@postgres:5432/${POSTGRES_DB:-vericall}
+      REDIS_URL: redis://redis:6379/0
+      VERICALL_USE_FAKEREDIS: "false"
+    command: ["python", "-m", "backend.app.workers.dispatcher_main"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vericall-worker
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-vericall}:${POSTGRES_PASSWORD:-vericall_dev_pw}@postgres:5432/${POSTGRES_DB:-vericall}
+      REDIS_URL: redis://redis:6379/0
+      VERICALL_USE_FAKEREDIS: "false"
+    command: ["python", "-m", "backend.app.workers.worker_main"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000/api/v1
+    container_name: vericall-web
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  redis_data:
