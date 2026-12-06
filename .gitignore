@@ -25,6 +25,7 @@ logs/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 
 # Benchmark / temporary artifacts (keep committed sample reports in docs/ or datasets/ if desired)
 artifacts/
